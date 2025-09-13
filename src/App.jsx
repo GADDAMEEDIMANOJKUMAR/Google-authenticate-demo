@@ -7,7 +7,12 @@ import {
   signInWithPopup,
   signOut,
   onAuthStateChanged,
+
 } from "firebase/auth";
+
+import { GithubAuthProvider} from "firebase/auth";
+
+const githubProvider = new GithubAuthProvider();
 
 const firebaseConfig = {
   apiKey: "AIzaSyBRN9d2sUw5ZmfzWfVt-qsDRRJzJr3cn5U",
@@ -49,6 +54,16 @@ const App = () => {
     }
   };
 
+  const signInWithGitHub = async () => {
+  try {
+    const result = await signInWithPopup(auth, githubProvider);
+    const user = result.user;
+    console.log("GitHub user:", user);
+  } catch (error) {
+    console.error("GitHub sign-in error:", error);
+  }
+};
+
   // Sign out
   const signOutGoogle = async () => {
     try {
@@ -71,7 +86,10 @@ const App = () => {
           <button onClick={signOutGoogle}>Sign out</button>
         </>
       ) : (
-        <button onClick={signInWithGoogle}>Sign in with Google</button>
+        <div className="button-container">
+          <button onClick={signInWithGoogle}>Sign in with Google</button>
+          <button onClick={signInWithGitHub}>Sign in with GitHub</button>
+        </div>
       )}
     </div>
   );
